@@ -1,4 +1,4 @@
-// Progrès (statistiques, calendrier, badges) et test de niveau.
+// Progrès (statistiques, calendrier, badges) (le test de niveau est dans nivel.js).
 (function () {
   'use strict';
   const { t, esc } = M;
@@ -44,7 +44,7 @@
           }).join('')}</div>
         <div class="carte verre"><h4>📅 ${t('prog.calendrier')}</h4>
           <div class="calendrier">${jours.map((j) => `<i class="${j.xp ? 'on' : ''}" title="${j.cle} · ${j.xp} XP" style="${j.xp ? `opacity:${Math.min(1, 0.35 + j.xp / 80)}` : ''}"></i>`).join('')}</div>
-          ${p.test ? `<p class="petit" style="margin-top:14px">🎯 ${t('prog.dernier.test')} ${M.puceNiv(p.test.niveau)} (${p.test.score}/20)</p>` : ''}</div>
+          ${p.test ? `<p class="petit" style="margin-top:14px">🎯 ${t('prog.dernier.test')} ${M.puceNiv(p.test.niveau)} (${p.test.score}/${p.test.total || 20})</p>` : ''}</div>
       </div>
       <h2 class="section-titre">🏅 ${t('prog.badges')}</h2>
       <p><a class="btn" href="#/premios">🏅 ${t('pr.voir')}</a></p>
@@ -101,44 +101,4 @@
       reprendre.disabled = true; M.toast('✅');
     });
   }
-
-  M.routes.test = (main) => {
-    const qs = TEST_NIVEAU;
-    let i = 0, score = 0; const parNiv = {};
-    const dessiner = () => {
-      if (i >= qs.length) return fin();
-      const q = qs[i];
-      main.innerHTML = `
-        <div class="titre-page"><div><h1>🎯 ${t('accueil.test')}</h1><p>${t('test.intro')}</p></div></div>
-        <div class="jeu verre">
-          <div class="jeu-entete"><span>${i + 1} / ${qs.length}</span>${M.puceNiv(q.niv)}</div>
-          <div class="barre" style="margin-bottom:20px"><i style="width:${(i / qs.length) * 100}%"></i></div>
-          <h2 class="serif">${esc(q.q)}</h2>
-          <div class="reponses" style="justify-content:center">${q.choix.map((c, k) => `<button class="reponse" data-k="${k}">${esc(c)}</button>`).join('')}</div>
-          <p class="petit doux" style="margin-top:18px"><button class="btn petit" id="sais-pas">🤷 ${t('test.saispas')}</button></p>
-        </div>`;
-      const repondre = (k) => {
-        const ok = k === q.bon; if (ok) { score++; parNiv[q.niv] = (parNiv[q.niv] || 0) + 1; }
-        i++; dessiner();
-      };
-      main.querySelectorAll('.reponse').forEach((b) => b.addEventListener('click', () => repondre(+b.dataset.k)));
-      main.querySelector('#sais-pas').addEventListener('click', () => repondre(-1));
-    };
-    const fin = () => {
-      // Niveau atteint : le plus haut niveau où l'on réussit au moins 3 questions sur 4,
-      // sans avoir échoué aux niveaux précédents.
-      let niveau = 'A1';
-      for (const n of M.NIVEAUX) { if ((parNiv[n] || 0) >= 3) niveau = n; else break; }
-      M.prog.test = { niveau, score, date: M.aujourdhui() }; M.sauver();
-      M.gagner(10, t('test.fini'));
-      main.innerHTML = `<div class="jeu verre"><div style="font-size:3rem">🎯</div>
-        <h1>${t('test.resultat')} ${M.puceNiv(niveau)}</h1>
-        <p>${t('quiz.score', { n: score, total: qs.length })}</p>
-        <div style="text-align:left;max-width:360px;margin:0 auto">${M.NIVEAUX.map((n) => `<div style="margin:6px 0">${M.puceNiv(n)} ${parNiv[n] || 0} / 4<div class="barre"><i style="width:${((parNiv[n] || 0) / 4) * 100}%"></i></div></div>`).join('')}</div>
-        <p>${t('test.conseil.' + niveau)}</p>
-        <div class="filtres" style="justify-content:center"><button class="btn plein" id="appliquer">✅ ${t('test.appliquer', { n: niveau })}</button><a class="btn" href="#/lecons">📘 ${t('nav.lecons')}</a></div></div>`;
-      main.querySelector('#appliquer').addEventListener('click', () => { M.niveauChange(niveau); M.toast(t('test.applique', { n: niveau })); location.hash = '#/'; });
-    };
-    dessiner();
-  };
 })();
