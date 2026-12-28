@@ -478,6 +478,18 @@
   T('3d.toi', 'À toi de parler', 'Your turn to speak');
   T('3d.autres', 'Autres réponses', 'Other replies');
   T('3d.choisis', 'Choisis ta réponse', 'Pick your reply');
+  T('3d.perso', 'Ma phrase', 'My own sentence');
+  T('3d.perso.titre', 'Ma propre phrase', 'My own sentence');
+  T('3d.perso.aide', 'Dis ou écris ce que tu veux en espagnol : {n} te répond et la scène continue. Tu peux aussi poser une question.', 'Say or type anything you like in Spanish: {n} replies and the scene goes on. You can ask a question too.');
+  T('3d.perso.champ', 'Écris ta propre phrase en espagnol', 'Type your own sentence in Spanish');
+  T('3d.perso.idee', 'Une idée ?', 'Need an idea?');
+  T('3d.perso.juste', 'Aucune faute repérée.', 'No mistakes spotted.');
+  T('3d.perso.non', 'Je n’ai pas reconnu une phrase en espagnol. Vérifie l’orthographe ou essaie avec des mots plus simples.', 'I didn’t recognise a Spanish sentence. Check the spelling or try simpler words.');
+  T('3d.perso.encore', '{n} attend encore ta réponse.', '{n} is still waiting for your answer.');
+  T('3d.perso.dite', 'Ta phrase', 'Your sentence');
+  T('3d.perso.aussi', 'On peut aussi dire :', 'You could also say:');
+  T('3d.perso.garder', 'Dire quand même ma phrase', 'Say my sentence anyway');
+  T('3d.perso.liste', 'Mes phrases ({n})', 'My sentences ({n})');
   T('3d.modele', 'Phrase modèle', 'Model sentence');
   T('3d.micro', 'Appuie pour parler', 'Tap to speak');
   T('3d.ecoute', 'Je t’écoute… (touche pour finir)', 'Listening… (tap to finish)');

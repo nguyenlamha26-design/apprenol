@@ -227,17 +227,19 @@
     const dire = (o) => { bulle.classList.add('cache'); dite = o; trad.pnj = false; carteePnj(); pnjParle(o.es); };
 
     // ----------------------------------------------------------- carte « À toi »
-    let liste = [], retour = null, autres = false;
+    let liste = [], retour = null, autres = false, perso = M.lire('3d.perso', false), brouillon = '';
+    const miennes = [];   // tes propres phrases, pour le bilan
     const modele = () => s.etapes[etape].options.find((o) => o.note === 2) || s.etapes[etape].options[0];
     const micDispo = () => !!(M.dictee || Reco);
     function carteMoi() {
       const m = modele();
+      if (perso) { cartePerso(m); return; }
       if (autres) {
         cMoi.innerHTML = `<header><b>🔀 ${t('3d.choisis')}</b><button type="button" class="m3d-lien" data-a="retour">← ${t('3d.modele')}</button></header>
           <div class="m3d-choix">${liste.map((o, k) => `<button type="button" class="option" data-k="${k}" ${o.exclue ? 'disabled' : ''}><span class="es" lang="es">${esc(o.es)}</span></button>`).join('')}</div>${retour ? `<p class="m3d-retour bof">${retour}</p>` : ''}`;
         cMoi.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => repondre(liste[+b.dataset.k])));
       } else {
-        cMoi.innerHTML = `<header><b>🗣️ ${t('3d.toi')}</b><button type="button" class="m3d-lien" data-a="autres">🔀 ${t('3d.autres')}</button></header>
+        cMoi.innerHTML = `<header><b>🗣️ ${t('3d.toi')}</b><button type="button" class="m3d-lien" data-a="perso">✍️ ${t('3d.perso')}</button><button type="button" class="m3d-lien" data-a="autres">🔀 ${t('3d.autres')}</button></header>
           ${cacher ? `<p class="m3d-trad m3d-defi">${M.trad(m)}</p>` : mots(m.es) + (trad.moi ? `<p class="m3d-trad">${M.trad(m)}</p>` : '')}
           ${retour ? `<p class="m3d-retour bof" role="status">${retour}</p>` : ''}
           <form class="m3d-saisie"><input class="champ" lang="es" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${esc(t(micDispo() ? '3d.ecris' : '3d.ecris.seul'))}" aria-label="${esc(t('sim.ecris'))}"><button class="btn petit" type="submit">${t('envoyer')}</button></form>
@@ -251,16 +253,76 @@
       cMoi.querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => {
         const a = b.dataset.a;
         if (a === 'autres' || a === 'retour') { autres = a === 'autres'; retour = null; carteMoi(); }
+        if (a === 'perso') allerPerso(true);
+        if (a === 'forcer') { const v = brouillon; allerPerso(true, true); essais = Math.max(0, essais - 1); jugerPerso(v); }
         if (a === 'micro') micro(b);
         if (a === 'passer') { M.dire(nu(m.es), s.voix, 0.85, YO); repondre(m, null, true); }
       }));
     }
 
+    // ------------------------------------------------- « Ma propre phrase »
+    function allerPerso(oui, muet) {
+      if (stopMicro) { const f = stopMicro; cMoi.querySelector('.champ').value = ''; f(); }
+      perso = oui; autres = false; retour = null; if (!muet) brouillon = ''; M.ecrire('3d.perso', oui); carteMoi();
+      const c = cMoi.querySelector('textarea'); if (c && !muet && matchMedia('(hover: hover)').matches) c.focus({ preventScroll: true });
+    }
+    function cartePerso(m) {
+      cMoi.innerHTML = `<header><b>✍️ ${t('3d.perso.titre')}</b><button type="button" class="m3d-lien" data-p="modele">← ${t('3d.modele')}</button></header>
+        ${retour ? `<div class="m3d-retour" role="status">${retour}</div>` : `<p class="m3d-trad">${t('3d.perso.aide', { n: esc(s.pnj.nom) })}</p>`}
+        <form class="m3d-saisie"><textarea class="champ" lang="es" rows="2" maxlength="300" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${esc(t('3d.perso.champ'))}" aria-label="${esc(t('3d.perso.champ'))}">${esc(brouillon)}</textarea><button class="btn petit" type="submit">${t('envoyer')}</button></form>
+        <div class="m3d-bas"><button type="button" class="m3d-lien m3d-idee" data-p="idee" aria-expanded="false">💡 ${t('3d.perso.idee')}</button>
+          ${micDispo() ? `<button type="button" class="m3d-micro" data-p="micro"><span aria-hidden="true">🎙️</span><em>${t('3d.micro')}</em></button>` : ''}</div>
+        <p class="m3d-trad m3d-indice" hidden>${M.trad(m)}</p>`;
+      const champ = cMoi.querySelector('textarea'), go = () => { const v = champ.value.trim(); if (v) jugerPerso(v); };
+      cMoi.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); go(); });
+      champ.addEventListener('input', () => { brouillon = champ.value; });
+      champ.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); go(); } });
+      cMoi.querySelectorAll('[data-p]').forEach((b) => b.addEventListener('click', () => {
+        const a = b.dataset.p;
+        if (a === 'modele') allerPerso(false);
+        if (a === 'micro') micro(b);
+        if (a === 'idee') { const i = cMoi.querySelector('.m3d-indice'); i.hidden = !i.hidden; b.setAttribute('aria-expanded', !i.hidden); }
+      }));
+    }
+    const bilanFrase = (v, r) => {
+      const change = r.corrige !== v && M.propre(r.corrige) !== M.propre(v);
+      return `${r.fautes.length || change ? `<p class="m3d-retour bof">${change ? `✏️ <b lang="es">${esc(r.corrige)}</b>` : ''}${r.fautes.slice(0, 3).map((f) => `<br>${f.mot ? `<s lang="es">${esc(f.mot)}</s>${f.sug ? ` → <b lang="es">${esc(f.sug)}</b>` : ''} · ` : ''}${esc(tx(f.expl))}`).join('')}</p>` : `<p class="m3d-retour top">✅ ${t('3d.perso.juste')}</p>`}`;
+    };
+    async function jugerPerso(v) {
+      if (etat !== 'moi') return; if (stopMicro) stopMicro();
+      let r;
+      if (M.ia) {
+        etat = 'reflechit'; if (monde) monde.geste('piensa'); cMoi.querySelectorAll('button, textarea').forEach((x) => { x.disabled = true; });
+        r = await M.reagirFraseIA(v, s, etape); if (ferme || etat !== 'reflechit') return; etat = 'moi';
+      } else r = M.reagirFrase(v, s, etape);
+      // Réplique prévue comme maladroite : on garde l'explication écrite pour la scène.
+      if (r.prevue && r.prevue.note === 0) { brouillon = v; repondre(r.prevue, v); return; }
+      if (r.compris && !r.repete) miennes.push({ v, corrige: r.corrige, note: r.note });
+      if (monde) monde.jeSuis(duree(v));
+      const role = r.reaction, base = s.etapes[etape].pnj;
+      if (r.reste) {
+        brouillon = r.compris ? '' : v; if (!r.compris) M.son('mal');
+        retour = `<span class="m3d-dit">👂 « ${esc(v)} »</span>${r.compris ? (r.repete ? '' : bilanFrase(v, r)) : `<br>${t('3d.perso.non')}`}<p class="m3d-trad" style="margin:6px 0 0">↩️ ${t('3d.perso.encore', { n: esc(s.pnj.nom) })}</p>`;
+        carteMoi();
+        apres(() => { if (etat !== 'moi') return; const o = { es: role.es + ' ' + nu(base.es), fr: role.fr + ' ' + base.fr, en: role.en + ' ' + base.en }; if (r.repete) { dite = o; carteePnj(); M.dire(nu(o.es), s.voix, 0.7, VOZ); if (monde) monde.parler(duree(o.es) * 1.4); } else dire(o); }, 700);
+        return;
+      }
+      etat = 'retour'; brouillon = ''; essais++; points += r.note; M.son('bien');
+      main.querySelectorAll('.m3d-points i')[etape].className = r.note === 2 ? 'top' : 'mi';
+      cMoi.innerHTML = `<header><b>${r.note === 2 ? '🌟' : '👍'} ${t('3d.perso.dite')}</b></header>${mots(v)}${bilanFrase(v, r)}
+        <p class="m3d-trad">💡 ${t('3d.perso.aussi')} <b lang="es">${esc(modele().es)}</b></p>
+        <div class="m3d-bas"><button type="button" class="m3d-rond" data-p="dire" title="${esc(t('ecouter'))}" aria-label="${esc(t('ecouter'))}">🔊</button><button type="button" class="btn plein" data-a="suite">${t('3d.continuer')} →</button></div>`;
+      cMoi.querySelector('[data-p="dire"]').addEventListener('click', () => { M.dire(r.corrige, s.voix, null, YO); if (monde) monde.jeSuis(duree(r.corrige)); });
+      const b = cMoi.querySelector('[data-a="suite"]'); b.addEventListener('click', suite); b.focus({ preventScroll: true });
+      if (role) apres(() => { if (etat === 'retour') dire(role); }, 700);
+      if (monde) apres(() => monde.geste('si'), 900);
+    }
+
     function micro(b) {
       if (stopMicro) { stopMicro(); return; }
-      const champ = cMoi.querySelector('input'); if (window.speechSynthesis) speechSynthesis.cancel(); if (monde) monde.taire();
+      const champ = cMoi.querySelector('.champ'); if (window.speechSynthesis) speechSynthesis.cancel(); if (monde) monde.taire();
       const debutEcoute = () => { b.classList.add('ecoute'); b.querySelector('em').textContent = t('3d.ecoute'); };
-      let fini = false; const fin = () => { if (fini) return; fini = true; stopMicro = null; if (ferme || !b.isConnected) return; b.classList.remove('ecoute'); b.querySelector('em').textContent = t('3d.micro'); if (champ.value.trim()) juger(champ.value.trim()); };
+      let fini = false; const fin = () => { if (fini) return; fini = true; stopMicro = null; if (ferme || !b.isConnected) return; b.classList.remove('ecoute'); b.querySelector('em').textContent = t('3d.micro'); if (champ.value.trim()) (perso ? jugerPerso : juger)(champ.value.trim()); };
       if (M.dictee) {
         const d = M.dictee; let txt = '', offs = [];
         const off = () => offs.forEach((f) => typeof f === 'function' && f());
@@ -280,7 +342,7 @@
       let top = null, sc = 0; s.etapes[etape].options.forEach((o) => { const r = M.comparerDit(v, o.es).score + (o.note === 2 ? 0.01 : 0); if (r > sc) { sc = r; top = o; } });
       if (top && sc >= 0.6) { repondre(top, v); return; }
       essais++; const c = M.comparerDit(v, modele().es); if (monde) monde.geste('piensa'); M.son('mal');
-      retour = `👂 « ${esc(v)} » — ${c.score > 0.25 && c.manque.length ? t('3d.manque', { m: esc(c.manque.slice(0, 5).join(', ')) }) : t('3d.reessaie')}`;
+      retour = `👂 « ${esc(v)} » — ${c.score > 0.25 && c.manque.length ? t('3d.manque', { m: esc(c.manque.slice(0, 5).join(', ')) }) : t('3d.reessaie')}<br><button type="button" class="m3d-lien m3d-idee" data-a="forcer">✍️ ${t('3d.perso.garder')}</button>`; brouillon = v;
       carteMoi(); const ch = cMoi.querySelector('input'); if (ch && matchMedia('(hover: hover)').matches) ch.focus();
     }
 
@@ -305,7 +367,7 @@
     }
 
     function suite() {
-      if (etat !== 'retour') return; etape++; retour = null; autres = false; trad.moi = false;
+      if (etat !== 'retour') return; etape++; retour = null; autres = false; brouillon = ''; trad.moi = false;
       $('.m3d-points').setAttribute('aria-label', t('3d.etape', { n: Math.min(etape + 1, total), max: total }));
       if (etape >= total) return terminer();
       tour();
@@ -326,6 +388,7 @@
       M.prog.sims[s.id] = Math.max(et, avant || 0); M.gagner(avant == null ? 20 + points * 2 : points, t('sim.finie')); M.evt('sim'); M.son('fete'); if (et === 3) M.confettis();
       const suivante = SIMULATIONS.filter((x) => M.lieu3d(x) === lieu && x !== s).sort((a, b) => (a.id in M.prog.sims) - (b.id in M.prog.sims) || (b.lieu3d ? 1 : 0) - (a.lieu3d ? 1 : 0) || Math.abs(M.nivIdx(a.niveau) - M.nivIdx(s.niveau)) - Math.abs(M.nivIdx(b.niveau) - M.nivIdx(s.niveau)))[0];
       const carteFin = () => { etat = 'fin'; cPnj.innerHTML = ''; cMoi.innerHTML = `<header><b>🎉 ${t('3d.fini')}</b></header><div class="m3d-etoiles" role="img" aria-label="${et}/3">${'⭐'.repeat(et)}${'☆'.repeat(3 - et)}</div><p>${t('sim.bilan', { p: points, max })}</p>
+        ${miennes.length ? `<details class="m3d-miennes"><summary>✍️ ${t('3d.perso.liste', { n: miennes.length })}</summary><ul>${miennes.map((x) => `<li lang="es">${x.note === 2 ? '✅' : '✏️'} ${esc(x.corrige)}</li>`).join('')}</ul></details>` : ''}
         <div class="filtres" style="justify-content:center;margin:0"><button type="button" class="btn" data-a="rejouer">🔄 ${t('rejouer')}</button>${MOTS.length > 2 ? `<button type="button" class="btn" data-a="mots">🃏 ${t('3d.quiz')}</button>` : ''}${suivante ? `<a class="btn plein" href="#/inmersion/${suivante.id}">${M.emojiLieu(lieu)} ${esc(tx(suivante.titre))} →</a>` : ''}<a class="btn" href="#/simulations">${t('3d.lieux')}</a></div>`;
       cMoi.querySelector('[data-a="rejouer"]').addEventListener('click', () => { fermer(); M.routes.inmersion(main, [id]); });
       const bm = cMoi.querySelector('[data-a="mots"]'); if (bm) bm.addEventListener('click', quiz); };
