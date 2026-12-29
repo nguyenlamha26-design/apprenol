@@ -70,6 +70,10 @@
     [/^“(.+)” shouldn’t be there\.$/, (u) => `Thừa “${u}”.`],
     [/^The verb must agree with “(.+)”\.$/, (b) => `Động từ phải hòa hợp với “${b}”.`],
     [/^“(.+)” is (masculine|feminine)\.$/, (s, g) => `“${s}” là ${T(g)}.`],
+    [/^The adjective must agree with “(.+)”\.$/, (s) => `Tính từ phải hòa hợp với “${s}”.`],
+    [/^A sentence ending in “(.+)” opens with “(.+)”\.$/, (f, o) => `Câu kết thúc bằng “${f}” phải mở đầu bằng “${o}”.`],
+    [/^I’m (.+), nice to meet you\.$/, (n) => `Tôi là ${n}, rất vui được gặp bạn.`],
+    [/^Nice to meet you\. I’m (.+)\.$/, (n) => `Rất vui được gặp bạn. Tôi là ${n}.`],
     [/^“(.+)” calls for a past tense\.$/, (s) => `“${s}” cần một thì quá khứ.`],
   ];
 

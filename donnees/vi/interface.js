@@ -2,6 +2,12 @@
 (function () {
   `evitement|Đến phần nội dung
 pied|AppreÑOL · Mọi thứ ở lại trong trình duyệt của bạn · Giọng đọc: của thiết bị bạn dùng
+titre|AppreÑOL — Học tiếng Tây Ban Nha bằng tiếng Việt
+nav.menu|Trình đơn chính
+choix.niveau|Trình độ của tôi
+choix.langue|Ngôn ngữ hỗ trợ
+compte|Tài khoản của tôi
+theme|Giao diện sáng hoặc tối
 nav.accueil|Trang chủ
 nav.lecons|Bài học
 nav.conjugaison|Chia động từ

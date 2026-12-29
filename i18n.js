@@ -9,6 +9,12 @@
   // Navigation et commun
   T('evitement', 'Aller au contenu', 'Skip to content');
   T('pied', 'AppreÑOL · Tout reste dans ton navigateur · Voix : synthèse vocale de ton appareil', 'AppreÑOL · Everything stays in your browser · Voice: your device’s speech synthesis');
+  T('titre', 'AppreÑOL — Apprendre l’espagnol en français, en anglais et en vietnamien', 'AppreÑOL — Learn Spanish in English, French and Vietnamese');
+  T('nav.menu', 'Navigation principale', 'Main navigation');
+  T('choix.niveau', 'Mon niveau', 'My level');
+  T('choix.langue', 'Langue d’appui', 'Support language');
+  T('compte', 'Mon compte', 'My account');
+  T('theme', 'Thème clair ou sombre', 'Light or dark theme');
   T('nav.accueil', 'Accueil', 'Home');
   T('nav.lecons', 'Leçons', 'Lessons');
   T('nav.conjugaison', 'Conjugaison', 'Conjugation');

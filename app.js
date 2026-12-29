@@ -69,7 +69,9 @@
 
   function appliquerTextes() {
     document.documentElement.lang = M.lg();
+    document.title = M.t('titre');
     document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = M.t(n.dataset.t); });
+    document.querySelectorAll('[data-ta]').forEach((n) => { const s = M.t(n.dataset.ta); n.setAttribute('aria-label', s); if (n.tagName === 'SELECT') n.title = s; });
   }
 
   // ------------------------------------------------------------------ voix
@@ -155,10 +157,12 @@
 
   // ----------------------------------------------------------- quiz commun
   // q = { q: {fr,en} | 'texte', choix: ['…'], bon: index, expl: {fr,en} }
+  // Quelques réponses de quiz sont écrites en français : on les montre dans la langue d'appui.
+  const choixLu = (c) => { const D = M.etat.appui === 'fr+en' ? null : { vi: window.VI_CHOIX, en: window.EN_CHOIX }[M.lg()]; return (D && D[c]) || c; };
   M.quizHTML = (questions, id) => `<div class="quiz" data-quiz="${id}">
       ${questions.map((q, i) => `<div class="question" data-i="${i}">
         <p>${i + 1}. ${typeof q.q === 'string' ? M.esc(q.q) : M.esc(M.tx(q.q))}</p>
-        <div class="reponses">${q.choix.map((c, j) => `<button class="reponse" data-j="${j}">${M.esc(c)}</button>`).join('')}</div>
+        <div class="reponses">${q.choix.map((c, j) => `<button class="reponse" data-j="${j}">${M.esc(choixLu(c))}</button>`).join('')}</div>
         <div class="explication cache"></div></div>`).join('')}
       <p class="score-quiz es"></p></div>`;
   M.brancherQuiz = (racine, questions, fini) => {

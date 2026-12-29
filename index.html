@@ -47,7 +47,7 @@
       </span>
       <span class="marque-nom">Appre<b>ÑOL</b></span>
     </a>
-    <nav class="nav" aria-label="Navigation principale">
+    <nav class="nav" data-ta="nav.menu" aria-label="Navigation principale">
       <a href="#/" data-route="accueil"><span aria-hidden="true">🏠</span><span data-t="nav.accueil">Accueil</span></a>
       <a href="#/lecons" data-route="lecons"><span aria-hidden="true">📘</span><span data-t="nav.lecons">Leçons</span></a>
       <a href="#/conjugaison" data-route="conjugaison"><span aria-hidden="true">🔁</span><span data-t="nav.conjugaison">Conjugaison</span></a>
@@ -63,14 +63,14 @@
     </nav>
     <div class="outils">
       <a class="puce-jeu" id="puce-jeu" href="#/premios"></a>
-      <select class="choix-niveau" id="choix-niveau" aria-label="Mon niveau" title="Mon niveau">
+      <select class="choix-niveau" id="choix-niveau" data-ta="choix.niveau" aria-label="Mon niveau" title="Mon niveau">
         <option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option>
       </select>
-      <select class="choix-appui" id="choix-appui" aria-label="Langue d'appui" title="Langue d'appui / Support language">
+      <select class="choix-appui" id="choix-appui" data-ta="choix.langue" aria-label="Langue d'appui" title="Langue d'appui / Support language">
         <option value="fr">FR</option><option value="en">EN</option><option value="fr+en">FR+EN</option><option value="vi">VI</option>
       </select>
-      <button class="btn-rond" id="btn-compte" aria-label="Mon compte" title="Mon compte" hidden>☁️</button>
-      <button class="btn-rond" id="btn-theme" aria-label="Thème clair ou sombre">🌙</button>
+      <button class="btn-rond" id="btn-compte" data-ta="compte" aria-label="Mon compte" title="Mon compte" hidden>☁️</button>
+      <button class="btn-rond" id="btn-theme" data-ta="theme" aria-label="Thème clair ou sombre">🌙</button>
     </div>
   </header>
 
@@ -80,6 +80,7 @@
   <div class="toast verre" id="toast" role="status" aria-live="polite"></div>
 
   <script src="i18n.js"></script>
+  <script src="donnees/choix-en.js"></script>
   <script src="conjugueur.js"></script>
   <script src="donnees/lecons-a.js"></script>
   <script src="donnees/lecons-b.js"></script>
