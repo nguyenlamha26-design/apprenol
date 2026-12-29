@@ -304,7 +304,7 @@
         brouillon = r.compris ? '' : v; if (!r.compris) M.son('mal');
         retour = `<span class="m3d-dit">👂 « ${esc(v)} »</span>${r.compris ? (r.repete ? '' : bilanFrase(v, r)) : `<br>${t('3d.perso.non')}`}<p class="m3d-trad" style="margin:6px 0 0">↩️ ${t('3d.perso.encore', { n: esc(s.pnj.nom) })}</p>`;
         carteMoi();
-        apres(() => { if (etat !== 'moi') return; const o = { es: role.es + ' ' + nu(base.es), fr: role.fr + ' ' + base.fr, en: role.en + ' ' + base.en }; if (r.repete) { dite = o; carteePnj(); M.dire(nu(o.es), s.voix, 0.7, VOZ); if (monde) monde.parler(duree(o.es) * 1.4); } else dire(o); }, 700);
+        apres(() => { if (etat !== 'moi') return; const o = { es: role.es + ' ' + nu(base.es), fr: role.fr + ' ' + base.fr, en: role.en + ' ' + base.en, vi: M.lg() === 'vi' ? M.tx(role) + ' ' + M.tx(base) : '' }; if (r.repete) { dite = o; carteePnj(); M.dire(nu(o.es), s.voix, 0.7, VOZ); if (monde) monde.parler(duree(o.es) * 1.4); } else dire(o); }, 700);
         return;
       }
       etat = 'retour'; brouillon = ''; essais++; points += r.note; M.son('bien');

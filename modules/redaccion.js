@@ -45,7 +45,7 @@
 
   // ------------------------------------------------- consignes pour Claude
   function consignes(s, texte) {
-    const lg = M.etat.appui === 'en' ? 'English' : M.etat.appui === 'fr+en' ? 'French, then English after " / "' : 'French';
+    const lg = M.lgIA('French, then English after " / "');
     return `You are a careful, encouraging Spanish teacher correcting a learner's text.
 CEFR level: ${s.niveau}. Task: ${s.consigne.en}
 Points to cover: ${s.points.map((p, i) => `${i + 1}. ${p.en}`).join(' ')}
@@ -74,7 +74,7 @@ Reply ONLY with a JSON object, no other text:
       }
       if (deb >= 0) { prises.push([deb, deb + c.original.length]); curseur = deb + c.original.length; }
       const e = typeof c.explicacion === 'string' ? c.explicacion : '';
-      return { deb, fin: deb + c.original.length, mot: c.original, sug: c.correccion, cat: CATS[c.tipo] ? c.tipo : 'grammaire', sur: c.tipo !== 'style', expl: { fr: e, en: e } };
+      return { deb, fin: deb + c.original.length, mot: c.original, sug: c.correccion, cat: CATS[c.tipo] ? c.tipo : 'grammaire', sur: c.tipo !== 'style', expl: { fr: e, en: e, vi: e } };
     }).sort((a, b) => (a.deb < 0) - (b.deb < 0) || a.deb - b.deb);
   }
 

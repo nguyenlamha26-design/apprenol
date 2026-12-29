@@ -50,7 +50,7 @@
 
   // Consignes envoyées à Claude pour jouer le personnage.
   function consignes(s) {
-    const lg = M.etat.appui === 'en' ? 'English' : M.etat.appui === 'fr+en' ? 'French, then English after " / "' : 'French';
+    const lg = M.lgIA('French, then English after " / "');
     const plan = s.etapes.map((e, i) => `${i + 1}. ${e.pnj.es}`).join('\n');
     return `You are role-playing a Spanish conversation to help a learner practise.
 Character: ${s.pnj.nom}, ${s.pnj.role.en}. Place: ${s.lieu} (${s.es}). Use the Spanish of this country (locale ${s.voix}), natural and friendly.

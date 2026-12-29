@@ -6,7 +6,7 @@
     ['cartes', '🎴'], ['quiz', '❓'], ['memory', '🧠'], ['ecrire', '✍️'], ['pendu', '🪢'], ['ecoute', '👂'],
   ];
   const sansArticle = (s) => s.replace(/^(el|la|los|las|un|una) /i, '');
-  const sens = (m) => (M.lg() === 'en' ? m.en : m.fr);
+  const sens = (m) => M.tx(m);
   const tousMots = () => VOCAB.flatMap((th) => th.mots.map((m) => Object.assign({ th }, m)));
 
   function motsDe(id) {

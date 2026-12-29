@@ -80,7 +80,7 @@
             <button class="btn petit" id="trad">🌐 ${t('lect.traductions')}</button>
           </div>
           <div class="texte">${textes.map((s, k) => `<p>${s} ${M.btnEcouter(l.parrafos[k].es, voix)}</p>
-            <p class="trad-para ${tradVisible ? '' : 'cache'}">${M.etat.appui === 'fr+en' ? `${esc(l.parrafos[k].fr)}<br><i>${esc(l.parrafos[k].en)}</i>` : esc(l.parrafos[k][M.lg()])}</p>`).join('')}</div>
+            <p class="trad-para ${tradVisible ? '' : 'cache'}">${M.etat.appui === 'fr+en' ? `${esc(l.parrafos[k].fr)}<br><i>${esc(l.parrafos[k].en)}</i>` : esc(M.tx(l.parrafos[k]))}</p>`).join('')}</div>
           <h2>✅ ${t('lect.comprehension')}</h2>
           ${M.quizHTML(l.preguntas, l.id)}
           <div class="etape" style="margin-top:18px"><h4>💬 ${t('lect.apres')}</h4><p>${esc(tx(l.despues))}</p>

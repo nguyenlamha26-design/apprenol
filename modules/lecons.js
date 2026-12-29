@@ -36,9 +36,9 @@
   };
 
   function section(s, i) {
-    const tab = s.tab ? `<div style="overflow-x:auto"><table class="tab">
-        ${s.tab.tete.some(Boolean) ? `<thead><tr>${s.tab.tete.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}
-        <tbody>${s.tab.lignes.map((l) => `<tr>${l.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    const tv = s.tab && M.tableauLecon(s.tab), tab = tv ? `<div style="overflow-x:auto"><table class="tab">
+        ${tv.tete.some(Boolean) ? `<thead><tr>${tv.tete.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}
+        <tbody>${tv.lignes.map((l) => `<tr>${l.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
     const ex = s.ex ? `<ul class="exemples">${s.ex.map((e) => `<li><span class="es">${esc(e.es)}</span> ${M.btnEcouter(e.es)}<span class="trad">${M.trad(e)}</span></li>`).join('')}</ul>` : '';
     const encadre = (k, em) => (s[k] ? `<div class="encadre ${k}"><b>${em} ${t('encadre.' + k)}</b>${tx(s[k])}</div>` : '');
     return `<section id="s${i}"><h2>${esc(tx(s.h))}</h2>

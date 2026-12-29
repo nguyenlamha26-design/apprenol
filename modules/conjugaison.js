@@ -5,7 +5,7 @@
   const ACCENTS = ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü'];
   const tempsDispo = () => CONJ.TEMPS.filter((tp) => M.nivIdx(tp.niv) <= M.nivIdx(M.etat.niveau));
   const nomTemps = (tp) => `${tp.es}`;
-  const sousTemps = (tp) => (M.etat.appui === 'fr+en' ? `${tp.fr} · ${tp.en}` : tp[M.lg()]);
+  const sousTemps = (tp) => M.tradTexte(tp);
 
   M.routes.conjugaison = (main, [param]) => {
     const onglet = param === 'entrainement' ? 'exo' : param === 'temps' ? 'temps' : 'table';
@@ -49,7 +49,7 @@
       if (exact) { afficher(exact.inf); return; }
       const formes = CONJ.retrouver(brut);
       const n = M.normaliser(brut);
-      const parSens = CONJ.VERBES.filter((v) => M.normaliser(v.fr).includes(n) || M.normaliser(v.en).includes(n) || M.normaliser(v.inf).startsWith(n)).slice(0, 12);
+      const parSens = CONJ.VERBES.filter((v) => M.normaliser(v.fr).includes(n) || M.normaliser(v.en).includes(n) || (M.lg() === 'vi' && M.normaliser(M.tx(v)).includes(n)) || M.normaliser(v.inf).startsWith(n)).slice(0, 12);
       const vus = new Set();
       const html = formes.filter((f) => !vus.has(f.inf + f.temps) && vus.add(f.inf + f.temps)).slice(0, 8).map((f) => {
         const tp = CONJ.TEMPS.find((x) => x.id === f.temps);

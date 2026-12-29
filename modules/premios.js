@@ -146,7 +146,7 @@
         <div class="du-jour">
           <section class="carte verre"><h2>🎯 ${t('pr.quetes')}</h2>${M.quetesHTML()}</section>
           <section class="carte verre"><h2>🏅 ${t('pr.mois')}</h2>${M.badgeMoisHTML()}<p class="petit" style="margin-top:14px">${esc(tx(MOIS[i][3]))}</p></section>
-          <section class="carte verre nico-loge"><div class="nico-grand">${M.nico('content')}</div><p>${M.lg() === 'en' ? 'I’m Ñico, an ajolote from Mexico. Dress me up!' : 'Je suis Ñico, un ajolote du Mexique. Habille-moi !'}</p></section>
+          <section class="carte verre nico-loge"><div class="nico-grand">${M.nico('content')}</div><p>${M.tx({ fr: 'Je suis Ñico, un ajolote du Mexique. Habille-moi !', en: 'I’m Ñico, an ajolote from Mexico. Dress me up!', vi: 'Mình là Ñico, một chú kỳ nhông Mexico. Chọn đồ cho mình đi!' })}</p></section>
         </div>
         <h2 class="section-titre">📅 ${t('pr.collection', { a: annee })}</h2>
         <div class="medailles">${MOIS.map((b, k) => { const ok = (p.mois[`${annee}-${String(k + 1).padStart(2, '0')}`] || 0) >= BUT_MOIS; return `<div class="medaille-case ${k === i ? 'courant' : ''}" title="${esc(tx(b[3]))}">${M.medaille(k, ok)}<b class="petit">${esc(nomMois(k))}</b><span class="petit doux">${esc(tx(b[2]))}</span></div>`; }).join('')}</div>

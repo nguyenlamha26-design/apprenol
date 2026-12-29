@@ -396,7 +396,7 @@
 
   // Expressions et verbes à préposition
   T('nav.expresiones', 'Expressions', 'Idioms');
-  T('desc.expresiones', '68 expressions avec leur histoire et 49 « phrasal verbs » espagnols, avec quiz.', '68 idioms with their stories and 49 Spanish “phrasal verbs”, with quizzes.');
+  T('desc.expresiones', '136 expressions avec leur histoire et 98 « phrasal verbs » espagnols, avec quiz.', '136 idioms with their stories and 98 Spanish “phrasal verbs”, with quizzes.');
   T('expr.intro', 'Les expressions racontent la culture : la cuisine, l’histoire, la religion, la vie de quartier… Découvre d’où elles viennent, puis l’équivalent espagnol des « phrasal verbs » : verbes à préposition, pronominaux et périphrases.', 'Idioms tell the story of a culture: food, history, religion, everyday life… Find out where they come from, then the Spanish equivalent of phrasal verbs: verbs with prepositions, pronominal verbs and periphrases.');
   T('expr.jour', 'Expression du jour', 'Idiom of the day');
   T('expr.onglet.exp', 'Expressions', 'Idioms');

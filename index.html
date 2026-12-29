@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AppreÑOL — Apprendre l’espagnol en français et en anglais</title>
-  <meta name="description" content="Apprends l’espagnol du niveau A1 au C1 avec le français ou l’anglais : 86 leçons, conjugaison, vocabulaire en jeux, lectures annotées et 210 conversations, en 3D dans 18 lieux. Gratuit et sans compte.">
+  <title>AppreÑOL — Apprendre l’espagnol en français, en anglais et en vietnamien</title>
+  <meta name="description" content="Apprends l’espagnol du niveau A1 au C1 avec le français, l’anglais ou le vietnamien : 86 leçons, conjugaison, vocabulaire en jeux, lectures annotées et 210 conversations, en 3D dans 18 lieux. Gratuit et sans compte.">
   <meta property="og:image" content="https://nguyenlamha26-design.github.io/apprenol/partage.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#e8553d">
@@ -26,12 +26,13 @@
   <meta name="author" content="Lam Ha Nguyen">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AppreÑOL">
-  <meta property="og:title" content="AppreÑOL — Apprendre l’espagnol en français et en anglais">
-  <meta property="og:description" content="Apprends l’espagnol du niveau A1 au C1 avec le français ou l’anglais : 86 leçons, conjugaison, vocabulaire en jeux, lectures annotées et 210 conversations, en 3D dans 18 lieux. Gratuit et sans compte.">
+  <meta property="og:title" content="AppreÑOL — Apprendre l’espagnol en français, en anglais et en vietnamien">
+  <meta property="og:description" content="Apprends l’espagnol du niveau A1 au C1 avec le français, l’anglais ou le vietnamien : 86 leçons, conjugaison, vocabulaire en jeux, lectures annotées et 210 conversations, en 3D dans 18 lieux. Gratuit et sans compte.">
   <meta property="og:url" content="https://nguyenlamha26-design.github.io/apprenol/">
   <meta property="og:locale" content="fr_CA">
   <meta property="og:locale:alternate" content="en_CA">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AppreÑOL","url":"https://nguyenlamha26-design.github.io/apprenol/","description":"Apprends l’espagnol du niveau A1 au C1 avec le français ou l’anglais : 86 leçons, conjugaison, vocabulaire en jeux, lectures annotées et 210 conversations, en 3D dans 18 lieux. Gratuit et sans compte.","inLanguage":["fr","en"],"applicationCategory":"EducationalApplication","operatingSystem":"Web","browserRequirements":"Navigateur web récent","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Lam Ha Nguyen","address":{"@type":"PostalAddress","addressLocality":"Rimouski","addressRegion":"QC","addressCountry":"CA"}},"creator":{"@type":"Person","name":"Lam Ha Nguyen","address":{"@type":"PostalAddress","addressLocality":"Rimouski","addressRegion":"QC","addressCountry":"CA"}},"isPartOf":{"@type":"WebSite","name":"Univers créatif de Lam Ha","url":"https://nguyenlamha26-design.github.io/univers-creatif/"}}</script>
+  <meta property="og:locale:alternate" content="vi_VN">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AppreÑOL","url":"https://nguyenlamha26-design.github.io/apprenol/","description":"Apprends l’espagnol du niveau A1 au C1 avec le français, l’anglais ou le vietnamien : 86 leçons, conjugaison, vocabulaire en jeux, lectures annotées et 210 conversations, en 3D dans 18 lieux. Gratuit et sans compte.","inLanguage":["fr","en","vi"],"applicationCategory":"EducationalApplication","operatingSystem":"Web","browserRequirements":"Navigateur web récent","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Lam Ha Nguyen","address":{"@type":"PostalAddress","addressLocality":"Rimouski","addressRegion":"QC","addressCountry":"CA"}},"creator":{"@type":"Person","name":"Lam Ha Nguyen","address":{"@type":"PostalAddress","addressLocality":"Rimouski","addressRegion":"QC","addressCountry":"CA"}},"isPartOf":{"@type":"WebSite","name":"Univers créatif de Lam Ha","url":"https://nguyenlamha26-design.github.io/univers-creatif/"}}</script>
   <link rel="sitemap" type="application/xml" href="https://nguyenlamha26-design.github.io/apprenol/sitemap.xml">
   <!-- SEO:fin -->
 </head>
@@ -66,7 +67,7 @@
         <option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option>
       </select>
       <select class="choix-appui" id="choix-appui" aria-label="Langue d'appui" title="Langue d'appui / Support language">
-        <option value="fr">FR</option><option value="en">EN</option><option value="fr+en">FR+EN</option>
+        <option value="fr">FR</option><option value="en">EN</option><option value="fr+en">FR+EN</option><option value="vi">VI</option>
       </select>
       <button class="btn-rond" id="btn-compte" aria-label="Mon compte" title="Mon compte" hidden>☁️</button>
       <button class="btn-rond" id="btn-theme" aria-label="Thème clair ou sombre">🌙</button>
@@ -181,6 +182,7 @@
   <script src="donnees/ejemplos-3d.js"></script>
   <script src="donnees/glosa.js"></script>
   <script src="donnees/expresiones.js"></script>
+  <script src="donnees/expresiones-2.js"></script>
   <script src="donnees/redaccion.js"></script>
   <script src="donnees/escenas-1.js"></script>
   <script src="donnees/escenas-2.js"></script>
@@ -188,6 +190,7 @@
   <script src="donnees/test-niveau.js"></script>
   <script src="correcteur.js"></script>
   <script src="app.js"></script>
+  <script src="vietnamien.js"></script>
   <script src="modules/voz.js"></script>
   <script src="modules/nico.js"></script>
   <script src="modules/explicar.js"></script>

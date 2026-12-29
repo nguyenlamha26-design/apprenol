@@ -22,7 +22,7 @@
       <p class="petit doux">${t('expr.lit')} : <i>${esc(tx(x.lit))}</i></p>
       <p><b>${t('expr.sens')} :</b> ${M.trad(x.sens)}</p>
       <p class="petit"><b>${t('expr.eq')} :</b> ${M.trad(x.eq)}</p>
-      <ul class="exemples"><li><span class="es">${esc(x.ex[0])}</span> ${M.btnEcouter(x.ex[0], voixDe(x))}<span class="trad">${M.trad({ fr: x.ex[1], en: x.ex[2] })}</span></li></ul>
+      <ul class="exemples"><li><span class="es">${esc(x.ex[0])}</span> ${M.btnEcouter(x.ex[0], voixDe(x))}<span class="trad">${M.trad({ fr: x.ex[1], en: x.ex[2], vi: x.ex[3] })}</span></li></ul>
       <details class="expr-culture"><summary>📜 ${t('expr.culture')}</summary><p>${esc(tx(x.cult))}</p></details>
       <button class="btn petit expr-connue ${connues()[x.es] ? 'vert' : ''}" data-connue="${esc(x.es)}">${connues()[x.es] ? '✅ ' + t('expr.connue') : '☐ ' + t('expr.connue')}</button>
     </article>`;
@@ -32,7 +32,7 @@
       <div class="expr-tete"><span>${M.puceNiv(x.n)} <span class="puce">${CATS_VER[x.c]} ${t('expr.cat.' + x.c)}</span></span></div>
       <h3 class="serif expr-es">${esc(x.es)} ${M.btnEcouter(x.es.replace(/\+.*$/, '').replace(' / ', ', '))}</h3>
       <p>${M.trad(x.sens)}</p>
-      <ul class="exemples"><li><span class="es">${esc(x.ex[0])}</span> ${M.btnEcouter(x.ex[0])}<span class="trad">${M.trad({ fr: x.ex[1], en: x.ex[2] })}</span></li></ul>
+      <ul class="exemples"><li><span class="es">${esc(x.ex[0])}</span> ${M.btnEcouter(x.ex[0])}<span class="trad">${M.trad({ fr: x.ex[1], en: x.ex[2], vi: x.ex[3] })}</span></li></ul>
       ${x.note ? `<p class="petit expr-note">💡 ${esc(tx(x.note))}</p>` : ''}
       <button class="btn petit expr-connue ${connues()[x.es] ? 'vert' : ''}" data-connue="${esc(x.es)}">${connues()[x.es] ? '✅ ' + t('expr.connue') : '☐ ' + t('expr.connue')}</button>
     </article>`;
@@ -51,7 +51,7 @@
       };
     });
   }
-  const T2 = (s) => ({ fr: s, en: s });
+  const T2 = (s) => ({ fr: s, en: s, vi: s });
 
   // ------------------------------------------------------------ page
   M.routes.expresiones = (main, [ongletInit]) => {

@@ -24,7 +24,7 @@
     routes: {},
     etat: {
       niveau: lire('niveau', 'A1'),
-      appui: lire('appui', (navigator.language || 'fr').startsWith('en') ? 'en' : 'fr'),
+      appui: lire('appui', /^(en|vi)/.test(navigator.language || '') ? navigator.language.slice(0, 2) : 'fr'),
       theme: document.documentElement.dataset.theme,
     },
     lire, ecrire, store,
@@ -44,24 +44,28 @@
   M.el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
 
   // --------------------------------------------------------------- langues
-  // Interface en anglais si la langue d'appui est EN, sinon en français.
-  M.lg = () => (M.etat.appui === 'en' ? 'en' : 'fr');
+  // Interface en anglais ou en vietnamien si c'est la langue d'appui, sinon en français.
+  // Tant que le vietnamien n'est pas chargé (vietnamien.js), on affiche l'anglais.
+  M.lg = () => (M.etat.appui === 'vi' ? (M.viPret ? 'vi' : 'en') : M.etat.appui === 'en' ? 'en' : 'fr');
+  const lu = (o) => (M.lg() === 'vi' ? M.viDe(o) || o.en : o[M.lg()]) || o.fr || o.en || '';
+  // Langue des explications demandées à Claude.
+  M.lgIA = (double) => (M.etat.appui === 'vi' ? 'Vietnamese' : M.etat.appui === 'en' ? 'English' : M.etat.appui === 'fr+en' ? double : 'French');
   M.t = (cle, vars) => {
     const d = window.I18N[cle];
-    let s = d ? (d[M.lg()] || d.fr) : cle;
+    let s = d ? (d[M.lg()] || (M.etat.appui === 'vi' && d.en) || d.fr) : cle;
     if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(vars[k]); });
     return s;
   };
   // Long texte : une seule langue.
-  M.tx = (o) => (o == null ? '' : typeof o === 'string' ? o : (o[M.lg()] || o.fr || o.en || ''));
+  M.tx = (o) => (o == null ? '' : typeof o === 'string' ? o : lu(o));
   // Traduction courte : une ou deux langues selon la langue d'appui.
   M.trad = (o) => {
     if (o == null) return '';
     if (typeof o === 'string') return M.esc(o);
     if (M.etat.appui === 'fr+en') return `${M.esc(o.fr)} <span aria-hidden="true">·</span> <i lang="en">${M.esc(o.en)}</i>`;
-    return M.esc(o[M.lg()] || o.fr);
+    return M.esc(lu(o));
   };
-  M.tradTexte = (o) => (M.etat.appui === 'fr+en' ? `${o.fr} · ${o.en}` : o[M.lg()] || o.fr);
+  M.tradTexte = (o) => (M.etat.appui === 'fr+en' ? `${o.fr} · ${o.en}` : lu(o));
 
   function appliquerTextes() {
     document.documentElement.lang = M.lg();
@@ -193,6 +197,7 @@
       if (a.classList.contains('actif')) a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 40;   // rubrique visible sur petit écran
     });
     main.innerHTML = '';
+    M.viNouvellePage();
     M.routes[route](main, params);
     M.majPuce();
     main.focus({ preventScroll: true });
@@ -287,21 +292,26 @@
     const selApp = document.getElementById('choix-appui');
     const btnTh = document.getElementById('btn-theme');
     selNiv.value = M.etat.niveau; selApp.value = M.etat.appui;
+    // Affiche la page dans la langue choisie, après avoir chargé le vietnamien s'il le faut.
+    const avecLangue = () => {
+      const montrer = () => { appliquerTextes(); naviguer(); };
+      if (M.etat.appui !== 'vi' || M.viPret) return montrer();
+      return M.chargerVi().catch(() => {}).then(montrer);
+    };
     const iconeTheme = () => { btnTh.textContent = M.etat.theme === 'sombre' ? '☀️' : '🌙'; };
     iconeTheme();
     selNiv.addEventListener('change', () => { M.etat.niveau = selNiv.value; ecrire('niveau', selNiv.value); naviguer(); });
-    selApp.addEventListener('change', () => { M.etat.appui = selApp.value; ecrire('appui', selApp.value); appliquerTextes(); naviguer(); });
+    selApp.addEventListener('change', () => { M.etat.appui = selApp.value; ecrire('appui', selApp.value); avecLangue(); });
     btnTh.addEventListener('click', () => {
       M.etat.theme = M.etat.theme === 'sombre' ? 'clair' : 'sombre';
       document.documentElement.dataset.theme = M.etat.theme;
       ecrire('theme', M.etat.theme); iconeTheme();
     });
-    M.majEntete = () => { selNiv.value = M.etat.niveau; selApp.value = M.etat.appui; iconeTheme(); appliquerTextes(); naviguer(); };
+    M.majEntete = () => { selNiv.value = M.etat.niveau; selApp.value = M.etat.appui; iconeTheme(); avecLangue(); };
     M.niveauChange = (n) => { M.etat.niveau = n; ecrire('niveau', n); selNiv.value = n; };
-    appliquerTextes();
     M.protegerSerie();
     window.addEventListener('hashchange', naviguer);
-    naviguer();
+    avecLangue();
   }
   // Les modules s'enregistrent après ce fichier : on démarre une fois tout chargé.
   window.addEventListener('DOMContentLoaded', demarrer);

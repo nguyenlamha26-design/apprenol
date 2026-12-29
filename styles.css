@@ -214,7 +214,7 @@ table.tab tr:last-child td { border-bottom: none; }
 .encadre.culture { background: color-mix(in srgb, var(--sarcelle) 15%, transparent); }
 .encadre.piege { background: color-mix(in srgb, var(--faux) 12%, transparent); }
 .encadre b:first-child { display: block; margin-bottom: 4px; }
-@media (max-width: 860px) { .lecon { grid-template-columns: 1fr; } .lecon-sommaire { position: static; } .lecon-corps { padding: 20px; } }
+@media (max-width: 860px) { .lecon { grid-template-columns: minmax(0, 1fr); } .lecon-sommaire { position: static; } .lecon-corps { padding: 20px; } }
 
 /* Quiz */
 .quiz { margin-top: 24px; }
@@ -651,3 +651,5 @@ a.scene-carte:hover { border-color: var(--accent); } .scene-carte b, .scene-cart
 .test-bloc { margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--ligne); border-radius: 16px; } .test-bloc h2 { margin: 0 0 8px; font-size: 1.15rem; } .test-bloc summary { cursor: pointer; }
 .test-puces { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 12px; list-style: none; } .test-puces li { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--ok); font-size: .9rem; } .test-puces.vers li { border-color: var(--moyen); }
 .test-fautes { padding: 0; margin: 8px 0; list-style: none; display: grid; gap: 10px; line-height: 1.45; } .test-fin .m3d-lien { margin: 0; }
+.note-vi { width: min(1180px, 100% - 32px); margin: 14px auto 0; }
+.note-vi[hidden] { display: none; }
