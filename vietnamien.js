@@ -9,7 +9,7 @@
 // =====================================================================
 (function () {
   'use strict';
-  const FICHIERS = ['interface', 'expresiones', 'vocab-a1', 'petits', 'tableaux', 'textes'];
+  const FICHIERS = ['interface', 'expresiones', 'vocab-a1', 'vocab-a2', 'petits', 'tableaux', 'textes', 'textes-a2'];
   let promesse = null;
 
   // Tableaux des leçons : la colonne française disparaît, l'anglaise devient vietnamienne.
