@@ -9,7 +9,7 @@
 // =====================================================================
 (function () {
   'use strict';
-  const FICHIERS = ['interface', 'expresiones', 'vocab-a1', 'vocab-a2', 'vocab-b1', 'vocab-b2', 'vocab-c1', 'petits', 'tableaux', 'textes', 'textes-a2', 'textes-b1', 'textes-b2', 'textes-c1'];
+  const FICHIERS = ['interface', 'expresiones', 'vocab-a1', 'vocab-a2', 'vocab-b1', 'vocab-b2', 'vocab-c1', 'petits', 'tableaux', 'textes', 'textes-a2', 'textes-b1', 'textes-b2', 'textes-c1', 'nuevo-1'];
   let promesse = null;
 
   // Tableaux des leçons : la colonne française disparaît, l'anglaise devient vietnamienne.

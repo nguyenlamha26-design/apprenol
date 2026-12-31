@@ -25,7 +25,7 @@
   T('nav.progres', 'Progrès', 'Progress');
   T('desc.lecons', 'Grammaire et culture du A1 au C1, avec exemples audio et quiz.', 'Grammar and culture from A1 to C1, with audio examples and quizzes.');
   T('desc.conjugaison', 'Tous les temps, plus de 150 verbes, recherche inverse et entraînement.', 'Every tense, 150+ verbs, reverse lookup and practice.');
-  T('desc.vocabulaire', 'Plus de 16 700 mots en 743 thèmes, de A1 à C1, et 6 jeux : cartes, quiz, memory, pendu…', 'Over 16,700 words in 743 themes, A1 to C1, and 6 games: flashcards, quiz, memory, hangman…');
+  T('desc.vocabulaire', 'Plus de 17 300 mots en 778 thèmes, de A1 à C1, et 6 jeux : cartes, quiz, memory, pendu…', 'Over 17,300 words in 778 themes, A1 to C1, and 6 games: flashcards, quiz, memory, hangman…');
   T('desc.lectures', 'Un article ou une histoire par jour, avec notes de vocabulaire.', 'One article or story a day, with vocabulary notes.');
   T('desc.pays', '21 pays hispanophones : accents, expressions, plats, lieux.', '21 Spanish-speaking countries: accents, slang, food, places.');
   T('desc.simulations', 'Des dialogues réalistes : café, hôtel, médecin, entretien…', 'Realistic dialogues: café, hotel, doctor, interview…');
